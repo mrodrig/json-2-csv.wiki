@@ -1,4 +1,4 @@
-# csv2json Documentation
+# csv2json
 
 ## Options
 
