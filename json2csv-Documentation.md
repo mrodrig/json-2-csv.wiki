@@ -1,5 +1,10 @@
 # json2csv
 
+## Usage
+
+```javascript
+json2csv(array, callback, options)
+```
 ## Options
 
 * `array` - An array of JSON documents to be converted to CSV.
