@@ -1,10 +1,12 @@
 # Frequently Asked Questions
 
 - Can the order of the keys be changed in the output?
-__Yes.__ Currently, changing the order of the keys in the JSON document will also change the order of the columns. (Tested on Node 10.xx)
+- __Yes.__ Currently, changing the order of the keys in the JSON document will also change the order of the columns. (Tested on Node 10.xx)
+
+***
 
 - Can I specify the keys that I would like to have converted to CSV or JSON?
-__Yes.__ This is currently supported for both json2csv and csv2json.  Specify the keys in options.KEYS. Here's an example:
+- __Yes.__ This is currently supported for both json2csv and csv2json.  Specify the keys in options.KEYS. Here's an example:
 
 ```javascript
 var converter = require('json-2-csv');
