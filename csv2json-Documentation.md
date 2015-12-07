@@ -65,3 +65,48 @@ object
 ```
 
 ### Advanced Example
+
+```javascript
+var converter = require('json-2-csv');
+
+var options = {
+    DELIMITER : {
+        WRAP : '"', // Double Quote (") character
+        FIELD: ',', // Comma field delimiter
+        ARRAY: ';', // Semicolon array value delimiter
+        EOL  : '\n' // Newline delimiter
+    },
+    TRIM_HEADER_FIELDS: true,
+    TRIM_FIELD_VALUES:  true,
+    KEYS: ['Make', 'Model', 'Year', 'Specifications.Mileage', 'Specifications.Trim']
+};
+
+var csv = 'Make,Model,Year,Specifications.Mileage,Specifications.Trim\n' +
+          'Nissan, Murano ,2013,7106,\n' +   // Note: additional spacing around 'Murano' value
+          'BMW,"X5,M",2014,3287,M\n';        // Note: internal comma in the second value "X5,M" 
+                                             //       and optional quote delimiters
+
+var csv2jsonCallback = function (err, json) {
+    if (err) throw err;
+    console.log(typeof json);
+    console.log(json.length);
+    console.log(json);
+}
+
+converter.csv2json(csv, csv2jsonCallback, options);
+```
+
+The above code prints out:
+
+```text
+object
+2
+[ { Make: 'Nissan',
+    Model: 'Murano',
+    Year: '2013',
+    Specifications: { Mileage: '7106,', Trim: null } },
+  { Make: 'BMW',
+    Model: 'X5,M',
+    Year: '2014',
+    Specifications: { Mileage: '3287', Trim: 'M' } } ]
+```
