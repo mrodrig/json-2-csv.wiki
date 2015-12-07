@@ -96,7 +96,7 @@ var options = {
     TRIM_HEADER_FIELDS: true,
     TRIM_FIELD_VALUES:  true,
     KEYS: ['Make', 'Model', 'Year', 'Specifications.Mileage', 'Specifications.Trim']
-}
+};
 
 var documents = [
     {
