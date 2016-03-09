@@ -25,7 +25,7 @@ csv2json(csv, callback, options)
     * Default: `false`
   * `keys` - Array - Specify the keys (as strings) that should be converted. 
     * Default: `null`
-    * If you have a nested object (ie. {info : {name: 'Mike'}}), then set options.KEYS to ['info.name']
+    * If you have a nested object (ie. `{info : {name: 'Mike'}}`), then set this to `['info.name']`
     * If you want all keys to be converted, then specify `null` or don't specify the option to utilize the default.
 [//]: # (  * `PARSE_CSV_NUMBERS` - Boolean - (TODO - Not Yet Implemented) Should numbers that are found in the CSV be converted to numbers? Default: `false`)
 
