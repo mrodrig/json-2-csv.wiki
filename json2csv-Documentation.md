@@ -11,31 +11,31 @@ json2csv(array, callback, options)
 * `callback` - A function of the form `function (err, csv)`; 
   * This function will receive any errors and/or the string of CSV generated.
 * `options` - (Optional) A JSON document specifying any of the following key value pairs:
-  * `DELIMITER` - Document - Specifies the different types of delimiters
-    * `FIELD` - String - Field Delimiter. 
+  * `delimiter` - Document - Specifies the different types of delimiters
+    * `field` - String - Field Delimiter. 
       * Default: `','`
-    * `ARRAY` - String - Array Value Delimiter. 
+    * `array` - String - Array Value Delimiter. 
       * Default: `';'`
-    * `WRAP` - String - Wrap values in the delimiter of choice (e.g. wrap values in quotes). 
+    * `wrap` - String - Wrap values in the delimiter of choice (e.g. wrap values in quotes). 
       * Default: `''`
-    * `EOL` - String - End of Line Delimiter. 
+    * `eol` - String - End of Line Delimiter. 
       * Default: `'\n'`
-  * `PREPEND_HEADER` - Boolean - Should the auto-generated header be prepended as the first line in the CSV?
+  * `prependHeader` - Boolean - Should the auto-generated header be prepended as the first line in the CSV?
     * Default: `true`
-  * `SORT_HEADER` - Boolean - Should the header keys be sorted in alphabetical order? 
+  * `sortHeader` - Boolean - Should the header keys be sorted in alphabetical order? 
     * Default: `false`
-  * `EMPTY_FIELD_VALUE` - String - Value for fields without data _when not checking schemas_.
+  * `emptyFieldValue` - String - Value for fields without data _when not checking schemas_.
     * Default: `'null'`
-  * `TRIM_HEADER_FIELDS` - Boolean - Should the header fields be trimmed? 
+  * `trimHeaderFields` - Boolean - Should the header fields be trimmed? 
     * Default: `false`
-  * `TRIM_FIELD_VALUES` - Boolean - Should the field values be trimmed? 
+  * `trimFieldValues` - Boolean - Should the field values be trimmed? 
     * Default: `false`
-  * `CHECK_SCHEMA_DIFFERENCES` - Boolean - Should all documents have the same schema?
+  * `checkSchemaDifferences` - Boolean - Should all documents have the same schema?
     * Default: `true`
     * Note: Change this to `false` if some documents are missing certain fields and you still want to convert the data.
-  * `KEYS` - Array - Specify the keys (as strings) that should be converted. 
+  * `keys` - Array - Specify the keys (as strings) that should be converted. 
     * Default: `null`
-    * If you have a nested object (ie. {info : {name: 'Mike'}}), then set options.KEYS to ['info.name']
+    * If you have a nested object (ie. {info : {name: 'Mike'}}), then set this to ['info.name']
     * If you want all keys to be converted, then specify ```null``` or don't specify the option to utilize the default.
 
 ## Examples
@@ -88,17 +88,17 @@ BMW,X5,2014,3287,M
 var converter = require('json-2-csv');
 
 var options = {
-    DELIMITER : {
-        WRAP : '"', // Double Quote (") character
-        FIELD: ',', // Comma field delimiter
-        ARRAY: ';', // Semicolon array value delimiter
-        EOL  : '\n' // Newline delimiter
+    delimiter : {
+        wrap  : '"', // Double Quote (") character
+        field : ',', // Comma field delimiter
+        array : ';', // Semicolon array value delimiter
+        eol   : '\n' // Newline delimiter
     },
-    PREPEND_HEADER : true,
-    SORT_HEADER    : false,
-    TRIM_HEADER_FIELDS: true,
-    TRIM_FIELD_VALUES:  true,
-    KEYS: ['Make', 'Model', 'Year', 'Specifications.Mileage', 'Specifications.Trim']
+    prependHeader    : true,
+    sortHeader       : false,
+    trimHeaderValues : true,
+    trimFieldValues  :  true,
+    keys             : ['Make', 'Model', 'Year', 'Specifications.Mileage', 'Specifications.Trim']
 };
 
 var documents = [
