@@ -43,9 +43,9 @@ json2csv(array, callback, options)
 ### Simple Example
 
 ```javascript
-var converter = require('json-2-csv');
+let converter = require('json-2-csv');
 
-var documents = [
+let documents = [
     {
         Make: 'Nissan',
         Model: 'Murano',
@@ -66,7 +66,7 @@ var documents = [
     }
 ];
 
-var json2csvCallback = function (err, csv) {
+let json2csvCallback = function (err, csv) {
     if (err) throw err;
     console.log(csv);
 };
@@ -85,9 +85,9 @@ BMW,X5,2014,3287,M
 ### Advanced Example
 
 ```javascript
-var converter = require('json-2-csv');
+let converter = require('json-2-csv');
 
-var options = {
+let options = {
     delimiter : {
         wrap  : '"', // Double Quote (") character
         field : ',', // Comma field delimiter
@@ -101,7 +101,7 @@ var options = {
     keys             : ['Make', 'Model', 'Year', 'Specifications.Mileage', 'Specifications.Trim']
 };
 
-var documents = [
+let documents = [
     {
         Make: 'Nissan',
         Model: ' Murano ', // Note: This value has additional padding which can be trimmed
@@ -122,7 +122,7 @@ var documents = [
     }
 ];
 
-var json2csvCallback = function (err, csv) {
+let json2csvCallback = function (err, csv) {
     if (err) throw err;
     console.log(csv);
 };
