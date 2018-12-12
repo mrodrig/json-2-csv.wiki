@@ -9,14 +9,14 @@
 - __Yes.__ The module was updated during version 1.x to support Bluebird's .promisify(...) and .promisifyAll(...) functionality.  Promises are fully supported - errors hit the `catch` block, and data will reach the `.then` or equivalent block.  Here's an example:
 
 ```javascript
-var promise = require('bluebird'),
+let promise = require('bluebird'),
     converter = promise.promisifyAll(require('json-2-csv'));
 
-var options = {
+let options = {
     KEYS : ['info.name', 'year']
 };
 
-var documents = [
+let documents = [
     {
         "info": {
             "name": "Mike"
@@ -44,13 +44,13 @@ converter.json2csvAsync(documents, options)
 - __Yes.__ This is currently supported for both json2csv and csv2json.  Specify the keys in options.KEYS. Here's an example:
 
 ```javascript
-var converter = require('json-2-csv');
+let converter = require('json-2-csv');
 
-var options = {
+let options = {
     KEYS : ['info.name', 'year']
 };
 
-var documents = [
+let documents = [
     {
         "info": {
             "name": "Mike"
