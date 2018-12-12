@@ -34,13 +34,13 @@ csv2json(csv, callback, options)
 ### Simple Example
 
 ```javascript
-var converter = require('json-2-csv');
+let converter = require('json-2-csv');
 
-var csv = "Make,Model,Year,Specifications.Mileage,Specifications.Trim\n" +
+let csv = "Make,Model,Year,Specifications.Mileage,Specifications.Trim\n" +
           "Nissan,Murano,2013,7106,S AWD\n" +
           "BMW,X5,2014,3287,M\n";
 
-var csv2jsonCallback = function (err, json) {
+let csv2jsonCallback = function (err, json) {
     if (err) throw err;
     console.log(typeof json);
     console.log(json.length);
@@ -68,9 +68,9 @@ object
 ### Advanced Example
 
 ```javascript
-var converter = require('json-2-csv');
+let converter = require('json-2-csv');
 
-var options = {
+let options = {
     delimiter : {
         wrap  : '"', // Double Quote (") character
         field : ',', // Comma field delimiter
@@ -82,12 +82,12 @@ var options = {
     keys             : ['Make', 'Model', 'Year', 'Specifications.Mileage', 'Specifications.Trim']
 };
 
-var csv = 'Make,Model,Year,Specifications.Mileage,Specifications.Trim\n' +
+let csv = 'Make,Model,Year,Specifications.Mileage,Specifications.Trim\n' +
           'Nissan, Murano ,2013,7106,\n' +   // Note: additional spacing around 'Murano' value
           'BMW,"X5,M",2014,3287,M\n';        // Note: internal comma in the second value "X5,M" 
                                              //       and optional quote delimiters
 
-var csv2jsonCallback = function (err, json) {
+let csv2jsonCallback = function (err, json) {
     if (err) throw err;
     console.log(typeof json);
     console.log(json.length);
