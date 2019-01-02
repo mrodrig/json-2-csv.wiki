@@ -3,8 +3,11 @@
 ## Usage
 
 ```javascript
-json2csv(array, callback, options)
+json2csv(array, (err, csv) => { ... }, options)
+// or ...
 json2csvAsync(array, options)
+    .then((csv) => { ... })
+    .catch((err) => { ... });
 ```
 ## Options
 
