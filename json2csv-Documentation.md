@@ -4,6 +4,7 @@
 
 ```javascript
 json2csv(array, callback, options)
+json2csvAsync(array, options)
 ```
 ## Options
 
