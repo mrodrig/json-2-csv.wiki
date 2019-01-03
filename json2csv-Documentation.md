@@ -1,4 +1,5 @@
-# json2csv (NPM Module: json-2-csv)
+# json2csv
+Part of NPM Package: `json-2-csv`
 
 ## Usage
 
