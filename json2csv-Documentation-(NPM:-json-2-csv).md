@@ -115,7 +115,7 @@ let documents = [
 
 converter.json2csv(documents)
     .then(console.log)
-    .catch((err) => console.log('ERROR: ' + err.message);
+    .catch((err) => console.log('ERROR: ' + err.message));
 ```
 
 This code will print out the exact same output as the 'Simple Example' above.
