@@ -89,7 +89,6 @@ BMW,X5,2014,3287,M
 
 ### Promise Example
 
-```
 ```javascript
 let converter = require('json-2-csv');
 
