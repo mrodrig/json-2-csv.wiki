@@ -3,7 +3,11 @@
 ## Usage
 
 ```javascript
-csv2json(csv, callback, options)
+csv2json(csv, (err, jsonObjs) => { ... }, options)
+// or ...
+csv2jsonAsync(csv, options)
+    .then((jsonObjs) => { ... })
+    .catch((err) => { ...});
 ```
 ## Options
 
@@ -12,14 +16,14 @@ csv2json(csv, callback, options)
 * `options` - (Optional) A JSON document specifying any of the following key value pairs:
   * `delimiter` - Document - Specifies the different types of delimiters
     * `field` - String - Field Delimiter. 
-      * Default: `','`
-    * `array` - String - Array Value Delimiter. 
-      * Default: `';'`
+      * Default: `,`
     * `wrap` - String - The character that field values are wrapped in. 
-      * Default: `''`
+      * Default: `"`
     * `eol` - String - End of Line Delimiter. 
-      * Default: `'\n'`
-  * `trimHeaderValues` - Boolean - Should the header fields be trimmed? 
+      * Default: `\n`
+  * `excelBOM` - Boolean - Does the CSV contain a unicode character prepended in order to allow Excel to open a UTF-8 encoded file with non-ASCII characters present?
+  	* Default: `false`
+  * `trimHeaderFields` - Boolean - Should the header fields be trimmed? 
     * Default: `false`
   * `trimFieldValues` - Boolean - Should the field values be trimmed? 
     * Default: `false`
@@ -27,7 +31,10 @@ csv2json(csv, callback, options)
     * Default: `null`
     * If you have a nested object (ie. `{info : {name: 'Mike'}}`), then set this to `['info.name']`
     * If you want all keys to be converted, then specify `null` or don't specify the option to utilize the default.
-[//]: # (  * `PARSE_CSV_NUMBERS` - Boolean - (TODO - Not Yet Implemented) Should numbers that are found in the CSV be converted to numbers? Default: `false`)
+
+## Promises
+
+Prefer to use promises? Not a problem. There's a version of csv2json, specifically csv2jsonAsync(csv, options) which provides the same functionality and options, but returns a Promise instead of requiring a callback.
 
 ## Examples
 
@@ -57,12 +64,39 @@ object
 2
 [ { Make: 'Nissan',
     Model: 'Murano',
-    Year: '2013',
-    Specifications: { Mileage: '7106', Trim: 'S AWD' } },
+    Year: 2013,
+    Specifications: { Mileage: 7106, Trim: 'S AWD' } },
   { Make: 'BMW',
     Model: 'X5',
-    Year: '2014',
-    Specifications: { Mileage: '3287', Trim: 'M' } } ]
+    Year: 2014,
+    Specifications: { Mileage: 3287, Trim: 'M' } } ]
+```
+
+### Promise Example
+
+```javascript
+let converter = require('json-2-csv');
+
+let csv = "Make,Model,Year,Specifications.Mileage,Specifications.Trim\n" +
+          "Nissan,Murano,2013,"7,106",S AWD\n" +
+          "BMW,X5,2014,"3,287",M\n";
+
+converter.csv2jsonAsync(csv)
+    .then(console.log)
+    .catch((err) => console.log('ERROR: ' + err.message));
+```
+
+The above code prints out:
+
+```text
+[ { Make: 'Nissan',
+    Model: 'Murano',
+    Year: 2013,
+    Specifications: { Mileage: '7,106', Trim: 'S AWD' } },
+  { Make: 'BMW',
+    Model: 'X5',
+    Year: 2014,
+    Specifications: { Mileage: '3,287', Trim: 'M' } } ]
 ```
 
 ### Advanced Example
@@ -74,18 +108,16 @@ let options = {
     delimiter : {
         wrap  : '"', // Double Quote (") character
         field : ',', // Comma field delimiter
-        array : ';', // Semicolon array value delimiter
         eol   : '\n' // Newline delimiter
     },
     trimHeaderFields : true,
-    trimFieldValues  :  true,
+    trimFieldValues  : true,
     keys             : ['Make', 'Model', 'Year', 'Specifications.Mileage', 'Specifications.Trim']
 };
 
 let csv = 'Make,Model,Year,Specifications.Mileage,Specifications.Trim\n' +
-          'Nissan, Murano ,2013,7106,\n' +   // Note: additional spacing around 'Murano' value
-          'BMW,"X5,M",2014,3287,M\n';        // Note: internal comma in the second value "X5,M" 
-                                             //       and optional quote delimiters
+          'Nissan, Murano ,2013,"7,106",\n' +   // Note: additional spacing around 'Murano' value
+          'BMW,X5,2014,"3,287",M\n';            // Note: comma inside the mileage value: "3,287"
 
 let csv2jsonCallback = function (err, json) {
     if (err) throw err;
@@ -104,10 +136,10 @@ object
 2
 [ { Make: 'Nissan',
     Model: 'Murano',
-    Year: '2013',
-    Specifications: { Mileage: '7106,', Trim: null } },
+    Year: 2013,
+    Specifications: { Mileage: '7,106', Trim: null } },
   { Make: 'BMW',
-    Model: 'X5,M',
-    Year: '2014',
-    Specifications: { Mileage: '3287', Trim: 'M' } } ]
+    Model: 'X5, M',
+    Year: 2014,
+    Specifications: { Mileage: '3,287', Trim: 'M' } } ]
 ```
