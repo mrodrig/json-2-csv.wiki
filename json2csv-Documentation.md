@@ -1,4 +1,4 @@
-# json2csv
+# json2csv (NPM Module: json-2-csv)
 
 ## Usage
 
