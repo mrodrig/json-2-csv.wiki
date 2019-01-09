@@ -23,15 +23,15 @@ csv2jsonAsync(csv, options)
     * `eol` - String - End of Line Delimiter. 
       * Default: `\n`
   * `excelBOM` - Boolean - Does the CSV contain a unicode character prepended in order to allow Excel to open a UTF-8 encoded file with non-ASCII characters present?
-  	* Default: `false`
-  * `trimHeaderFields` - Boolean - Should the header fields be trimmed? 
-    * Default: `false`
-  * `trimFieldValues` - Boolean - Should the field values be trimmed? 
     * Default: `false`
   * `keys` - Array - Specify the keys (as strings) that should be converted. 
     * Default: `null`
     * If you have a nested object (ie. `{info : {name: 'Mike'}}`), then set this to `['info.name']`
     * If you want all keys to be converted, then specify `null` or don't specify the option to utilize the default.
+  * `trimHeaderFields` - Boolean - Should the header fields be trimmed? 
+    * Default: `false`
+  * `trimFieldValues` - Boolean - Should the field values be trimmed? 
+    * Default: `false`
 
 ## Promises
 
