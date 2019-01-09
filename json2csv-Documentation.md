@@ -16,6 +16,9 @@ json2csvAsync(array, options)
 * `callback` - A function of the form `function (err, csv)`; 
   * This function will receive any errors and/or the string of CSV generated.
 * `options` - (Optional) A JSON document specifying any of the following key value pairs:
+  * `checkSchemaDifferences` - Boolean - Should all documents have the same schema?
+    * Default: `false`
+    * Note: An error will be thrown if some documents have differing schemas when this is set to `true`.
   * `delimiter` - Document - Specifies the different types of delimiters
     * `field` - String - Field Delimiter. 
       * Default: `,`
@@ -23,7 +26,13 @@ json2csvAsync(array, options)
       * Default: `"`
     * `eol` - String - End of Line Delimiter. 
       * Default: `\n`
+  * `emptyFieldValue` - Any - Value that, if specified, will be substituted in for field values that are `undefined`, `null`, or an empty string.
+    * Default: none
   * `excelBOM` - Boolean - Should a unicode character be prepended to allow Excel to open a UTF-8 encoded file with non-ASCII characters present.
+  * `keys` - Array - Specify the keys (as strings) that should be converted. 
+    * Default: `null`
+    * If you have a nested object (ie. {info : {name: 'Mike'}}), then set this to ['info.name']
+    * If you want all keys to be converted, then specify ```null``` or don't specify the option to utilize the default.
   * `prependHeader` - Boolean - Should the auto-generated header be prepended as the first line in the CSV?
     * Default: `true`
   * `sortHeader` - Boolean - Should the header keys be sorted in alphabetical order? 
@@ -32,13 +41,6 @@ json2csvAsync(array, options)
     * Default: `false`
   * `trimFieldValues` - Boolean - Should the field values be trimmed? (*in development*)
     * Default: `false`
-  * `checkSchemaDifferences` - Boolean - Should all documents have the same schema?
-    * Default: `false`
-    * Note: Change this to `false` if some documents are missing certain fields and you still want to convert the data.
-  * `keys` - Array - Specify the keys (as strings) that should be converted. 
-    * Default: `null`
-    * If you have a nested object (ie. {info : {name: 'Mike'}}), then set this to ['info.name']
-    * If you want all keys to be converted, then specify ```null``` or don't specify the option to utilize the default.
 
 ## Promises
 
