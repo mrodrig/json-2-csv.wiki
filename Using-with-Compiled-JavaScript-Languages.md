@@ -72,3 +72,15 @@ var json2csvCallback = function (err, csv) {
 };
 converter.json2csv(documents, json2csvCallback);
 ```
+
+## Async/Await Usage
+
+```typescript
+async function genCsv(data) {
+    const csvData = await converter.json2csvAsync(data);
+    console.log(data);
+    return csvData;
+}
+
+genCsv(documents);
+```
