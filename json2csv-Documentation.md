@@ -43,7 +43,7 @@ json2csvAsync(array, options)
 	```
   	* `true` uses the following keys:
   		* `['specifications.features', 'specifications.mileage']`
-  	* `false` uses the following keys:
+  	* `false` (Default) uses the following keys:
   		* `['specifications']`
 	* Note: This may result in CSV output that does not map back exactly to the original JSON. See #102 for more information.
   * `keys` - Array - Specify the keys (as strings) that should be converted. 
