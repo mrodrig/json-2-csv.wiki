@@ -30,6 +30,7 @@ json2csvAsync(array, options)
     * Default: none
   * `excelBOM` - Boolean - Should a unicode character be prepended to allow Excel to open a UTF-8 encoded file with non-ASCII characters present.
   * `expandArrayObjects` - Boolean - Should objects in array values be deep-converted to CSV?
+  	* Default: `false`
   	* Example:
 	```json
 	[
@@ -43,7 +44,7 @@ json2csvAsync(array, options)
 	```
   	* `true` uses the following keys:
   		* `['specifications.features', 'specifications.mileage']`
-  	* `false` (Default) uses the following keys:
+  	* `false` uses the following keys:
   		* `['specifications']`
 	* Note: This may result in CSV output that does not map back exactly to the original JSON. See #102 for more information.
   * `keys` - Array - Specify the keys (as strings) that should be converted. 
