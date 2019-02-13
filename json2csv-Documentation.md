@@ -154,7 +154,7 @@ let options = {
     },
     prependHeader    : true,
     sortHeader       : false,
-    excelBOM         : true
+    excelBOM         : true,
     trimHeaderValues : true,
     trimFieldValues  : true,
     keys             : ['Make', 'Model', 'Year', 'Specifications.Mileage', 'Specifications.Trim']
