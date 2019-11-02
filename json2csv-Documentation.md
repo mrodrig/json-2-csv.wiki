@@ -134,7 +134,7 @@ let documents = [
     }
 ];
 
-converter.json2csv(documents)
+converter.json2csvAsync(documents)
     .then(console.log)
     .catch((err) => console.log('ERROR: ' + err.message));
 ```
