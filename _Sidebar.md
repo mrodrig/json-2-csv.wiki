@@ -1,3 +1,3 @@
 Managed by: [@mrodrig](http://github.com/mrodrig)
 
-Last updated: 2/13/2019 (v3.4.1)
+Last updated: v3.7.10
